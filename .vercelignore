@@ -1,0 +1,7 @@
+# GIFs replaced by MP4s — kept here so the originals don't get deployed
+public/projects/annie-dirusso/youtube-version.gif
+public/projects/plyground/FINAL PROJECT(1).gif
+# Full-size playground originals — the site only serves the compressed .webp/.mp4 versions
+public/projects/plyground/*.png
+public/projects/plyground/*.jpg
+public/projects/plyground/*.gif

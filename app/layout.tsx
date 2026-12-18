@@ -17,9 +17,25 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "gabo page — creative director",
+  metadataBase: new URL("https://www.gabocreates.me"),
+  title: "Gabo Page — Creative Director",
   description:
-    "Portfolio of gabo page — graphic design, motion, video editing & content strategy.",
+    "Built like a renaissance man. Hired like a creative agency. Creative direction, design, motion, video & strategy.",
+  openGraph: {
+    title: "Gabo Page — Creative Director",
+    description:
+      "Built like a renaissance man. Hired like a creative agency. Creative direction, design, motion, video & strategy.",
+    url: "https://www.gabocreates.me",
+    siteName: "Gabo Page",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gabo Page — Creative Director",
+    description:
+      "Built like a renaissance man. Hired like a creative agency.",
+  },
 };
 
 export default function RootLayout({
@@ -32,7 +48,7 @@ export default function RootLayout({
       lang="en"
       className={`${agpx.variable} ${dmSans.variable} antialiased`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <CustomCursor />
         {children}
       </body>

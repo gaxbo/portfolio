@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -16,10 +16,10 @@ export default function CTA() {
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] }}
+        transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] as [number, number, number, number] }}
       >
         <p
-          className="text-white/25 text-xs tracking-[0.25em] uppercase mb-6"
+          className="text-white/40 text-xs tracking-[0.25em] uppercase mb-6"
           style={{ fontFamily: "var(--font-dm)" }}
         >
           get in touch
@@ -38,23 +38,23 @@ export default function CTA() {
         </h2>
 
         <p
-          className="text-white/40 text-base md:text-lg max-w-md mx-auto mb-12"
+          className="text-white/55 text-base md:text-lg max-w-md mx-auto mb-12"
           style={{ fontFamily: "var(--font-dm)" }}
         >
           i&apos;m open to creative collaborations, brand work, and content
           strategy projects. let&apos;s make something great.
         </p>
 
-        <motion.a
-          href="mailto:hello@gabopage.com"
-          className="inline-flex items-center gap-3 border border-white/30 text-white px-10 py-4 rounded-full text-sm tracking-wide hover:bg-white hover:text-black transition-all duration-300"
+        <motion.button
+          onClick={() => window.dispatchEvent(new Event("open-contact"))}
+          className="inline-flex items-center gap-3 border border-white/30 text-white px-10 py-4 rounded-full text-sm tracking-wide hover:bg-white hover:text-black transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.97]"
           style={{ fontFamily: "var(--font-dm)", fontWeight: 500 }}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
         >
           let&apos;s talk
           <span className="text-base">→</span>
-        </motion.a>
+        </motion.button>
       </motion.div>
     </section>
   );

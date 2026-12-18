@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -50,19 +50,19 @@ export default function Footer() {
         {/* Wordmark + copyright */}
         <div className="flex items-center gap-3">
           <span
-            className="text-white/35 text-xs tracking-widest"
+            className="text-white/50 text-xs tracking-widest"
             style={{ fontFamily: "var(--font-agpx)" }}
           >
             GABO PAGE
           </span>
-          <span className="text-white/20 text-xs font-light">
+          <span className="text-white/32 text-xs font-light">
             © 2026
           </span>
         </div>
 
         {/* Fun easter egg */}
         <p
-          className="text-white/20 text-xs tracking-wide"
+          className="text-white/32 text-xs tracking-wide"
           style={{ fontFamily: "var(--font-dm)" }}
         >
           made with too much coffee
@@ -71,7 +71,7 @@ export default function Footer() {
         {/* Social links */}
         <div className="flex items-center gap-5">
           {[
-            { href: "#", label: "Instagram", Icon: InstagramIcon },
+            { href: "https://www.instagram.com/kruma.ps/", label: "Instagram", Icon: InstagramIcon },
             { href: "#", label: "YouTube", Icon: YouTubeIcon },
             { href: "https://www.linkedin.com/in/gabo-page-86895824b/", label: "LinkedIn", Icon: LinkedInIcon },
           ].map(({ href, label, Icon }) => (
@@ -79,7 +79,9 @@ export default function Footer() {
               key={label}
               href={href}
               aria-label={label}
-              className="text-white/25 hover:text-white/80 transition-colors duration-200"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/40 hover:text-white/80 transition-colors duration-200"
             >
               <Icon />
             </a>

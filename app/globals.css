@@ -62,7 +62,7 @@ a, button, [role="button"] {
   background: white;
   border-radius: 9999px;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 999999;
   will-change: transform;
   transition: width 0.18s ease, height 0.18s ease, opacity 0.18s ease;
 }
@@ -80,12 +80,26 @@ a, button, [role="button"] {
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   pointer-events: none;
-  z-index: 9998;
+  z-index: 999998;
   will-change: transform;
   transition: opacity 0.18s ease;
 }
 .cursor-ring.is-hovered {
   opacity: 0;
+}
+
+/* Keep fades and colour changes, drop movement for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ── Section base ────────────────────────────────────── */

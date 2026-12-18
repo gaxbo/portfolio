@@ -1,13 +1,13 @@
-"use client";
+﻿"use client";
 
 import Marquee from "react-fast-marquee";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 
 const clients = [
-  { name: "Annie Drísso",      img: "/clients/annie-drisso.webp"     },
+  { name: "Annie DrÃ­sso",      img: "/clients/annie-drisso.webp"     },
   { name: "Triple Zero",       img: "/clients/triple-zero.png"       },
-  { name: "Isolated Vision",   img: "/clients/isolated-vision.webp"  },
+  { name: "Isolated Vision",   img: "/clients/isolated-vision.webp", whiteBg: true },
   { name: "House of Feelings", img: "/clients/house-of-feelings.jpg" },
   { name: "Creator",           img: "/clients/creator-1.jpg"         },
   { name: "Creator",           img: "/clients/creator-2.jpg"         },
@@ -17,31 +17,31 @@ const clients = [
 
 const SIZE = 160;
 
-function ClientCard({ name, img }: { name: string; img: string }) {
+function ClientCard({ name, img, whiteBg }: { name: string; img: string; whiteBg?: boolean }) {
   const [failed, setFailed] = useState(false);
 
   return (
     <div className="mx-3 flex-shrink-0" style={{ width: SIZE, height: SIZE }}>
       <div
-        className="w-full h-full rounded-2xl overflow-hidden border border-white/8 flex items-center justify-center"
-        style={{ background: "#111" }}
+        className="w-full h-full rounded-2xl overflow-hidden flex items-center justify-center"
+        style={{ background: whiteBg ? "#fff" : "#111", border: whiteBg ? "none" : "1px solid rgba(255,255,255,0.08)" }}
       >
         {!failed ? (
-          <div className="relative w-full h-full">
+          <div className="relative w-full h-full flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={img}
               alt={name}
-              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              style={{ width: "100%", height: "100%", objectFit: whiteBg ? "contain" : "cover", display: "block", padding: whiteBg ? "16px" : "0" }}
               onError={() => setFailed(true)}
             />
-            {/* Dark tint overlay */}
-            <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.55)" }} />
+            {/* Tint overlay */}
+            <div className="absolute inset-0" style={{ background: whiteBg ? "rgba(0,0,0,0.38)" : "rgba(0,0,0,0.55)" }} />
           </div>
         ) : (
           /* Fallback: show name until the image file is added */
           <span
-            className="text-white/25 text-xs text-center px-3 font-light leading-snug"
+            className="text-white/40 text-xs text-center px-3 font-light leading-snug"
           >
             {name}
           </span>
@@ -61,7 +61,7 @@ export default function BrandsMarquee() {
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
-        className="text-center text-white/25 text-xs tracking-[0.25em] uppercase mb-10 font-light"
+        className="text-center text-white/40 text-xs tracking-[0.25em] uppercase mb-10 font-light"
       >
         brands &amp; creators i&apos;ve worked with
       </motion.p>
@@ -78,7 +78,7 @@ export default function BrandsMarquee() {
           gradientWidth={100}
         >
           {[...clients, ...clients].map((c, i) => (
-            <ClientCard key={`${c.img}-${i}`} name={c.name} img={c.img} />
+            <ClientCard key={`${c.img}-${i}`} name={c.name} img={c.img} whiteBg={c.whiteBg} />
           ))}
         </Marquee>
       </motion.div>

@@ -31,24 +31,26 @@ export type Project = {
   workSampleVideos?: Video[];
   caseStudies?: CaseStudy[];
   featuredMedia?: string;
+  featuredVideo?: string;   // YouTube video ID shown above featuredMedia
   sections?: Section[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "annie-dirusso-good-fucking-movie",
-    title: "Good Fucking Movie",
+    slug: "annie-dirusso-good-ass-movie",
+    title: "Good Ass Movie",
     client: "Annie DiRusso",
     category: "Motion Graphics · Animation",
     tag: "Music Video",
     year: "2024",
     description:
-      "Animated title card created for Annie DiRusso's 'Good Fucking Movie.' The concept centered on a raw, kinetic typographic treatment that matched the energy of the track — built entirely in After Effects with frame-by-frame motion and textural overlays.",
+      "Animated title card created for Annie DiRusso's 'Good Ass Movie.' The concept centered on a raw, kinetic typographic treatment that matched the energy of the track — built entirely in After Effects with frame-by-frame motion and textural overlays.",
     tools: ["After Effects", "Photoshop", "Premiere Pro"],
     thumbnail: "/projects/1.png",
     images: [],
     placeholder: false,
-    featuredMedia: "/projects/annie-dirusso/youtube-version.gif",
+    featuredVideo: "5iZjvCWjLIw",
+    featuredMedia: "/projects/annie-dirusso/title-card.gif",
     sections: [
       {
         label: "Variations",
@@ -67,69 +69,6 @@ export const projects: Project[] = [
           "/projects/annie-dirusso/frame-2.png",
         ],
         whiteBg: true,
-      },
-    ],
-  },
-  {
-    slug: "youtube-editor-channel-manager",
-    title: "YouTube Editor & Channel Manager",
-    client: "Various Creators",
-    category: "Video Editing · Strategy",
-    tag: "YouTube",
-    year: "2023–2025",
-    description:
-      "End-to-end creative and strategic management across YouTube channels. From editing and color grading to thumbnail design, upload scheduling, and analytics-informed content strategy — everything needed to grow an audience and keep it engaged.",
-    tools: ["Premiere Pro", "After Effects", "Photoshop", "Notion"],
-    thumbnail: "/projects/youtube-editor.jpg",
-    images: [],
-    placeholder: false,
-    stats: [
-      { value: "1",     label: "Channel Managed" },
-      { value: "1+ M",  label: "Views Generated" },
-      { value: "1+ yrs", label: "Years Worked" },
-    ],
-    services: [
-      "Long-form & short-form video editing",
-      "Color grading & audio cleanup",
-      "Thumbnail design & A/B testing",
-      "Upload scheduling & SEO titling",
-      "Analytics review & content strategy",
-      "Channel branding & identity",
-    ],
-    creatorImages: [
-      "/clients/creator-1.jpg",
-      "/clients/creator-2.jpg",
-      "/clients/creator-3.jpg",
-      "/clients/creator-4.jpg",
-    ],
-    workSampleVideos: [
-      { youtubeId: "VJt8N-I2UlQ", views: "", title: "" },
-      { youtubeId: "NF985M_NH1E", views: "", title: "" },
-      { youtubeId: "",            views: "", title: "" }, // add ID when ready
-    ],
-    caseStudies: [
-      {
-        name: "Jimmy Zhang World",
-        subtitle: "Livestream VOD Channel",
-        description:
-          "Took over editing and channel management for Jimmy Zhang World, a livestream VOD channel. Over two months, optimized upload cadence, improved thumbnail strategy, and refined editing to increase watch time — growing the channel from barely breaking 35K monthly views to over 322K.",
-        period: "Mar – May 2025",
-        beforeStats: [
-          { value: "35.0K",  label: "Monthly Views" },
-          { value: "440.8K", label: "Impressions" },
-          { value: "5.4%",   label: "Click-through Rate" },
-          { value: "6:04",   label: "Avg. View Duration" },
-        ],
-        afterStats: [
-          { value: "322K",  label: "Monthly Views" },
-          { value: "3.3M",  label: "Impressions" },
-          { value: "6.5%",  label: "Click-through Rate" },
-          { value: "4:47",  label: "Avg. View Duration" },
-        ],
-        analyticsImages: [
-          "/projects/jimmy-zhang-before.webp",
-          "/projects/jimmy-zhang-after.webp",
-        ],
       },
     ],
   },
@@ -161,6 +100,57 @@ export const projects: Project[] = [
       "/projects/ad-design/viet-intro.png",
     ],
     placeholder: false,
+  },
+  {
+    slug: "program-council",
+    title: "Program Council",
+    client: "Program Council",
+    category: "Graphic Design",
+    tag: "Graphic Design",
+    year: "2024",
+    description:
+      "Graphic design work created for Program Council — producing event materials, promotional assets, and visual identity pieces for film screenings, concerts, and campus events.",
+    tools: ["Photoshop", "Illustrator"],
+    thumbnail: "/projects/program-council/Asset 4@1x.png",
+    images: [
+      "/projects/program-council/PCFILM_INTHEMOODFORLOVE_INSTA_R.jpg",
+      "/projects/program-council/PCFILM_KIKI_INSTA_FINAL.jpg",
+      "/projects/program-council/PCXSUNDANCE_INSTA_FINAL_R.w.jpg",
+      "/projects/program-council/PC_28YEARSLATER_INSTA_FINAL.png",
+      "/projects/program-council/PC_FILMFESTIVAL_INSTA_FINAL_R.jpg",
+      "/projects/program-council/PC_HC_CHARLIE_WOOD_INSTA_FINAL_5.jpg",
+      "/projects/program-council/PC_MAGICSHOW_INSTA_FINAL.png",
+      "/projects/program-council/PC_STREET_TEAM_INSTA_1.png",
+    ],
+    placeholder: false,
+  },
+  {
+    slug: "email-designs",
+    title: "Email Designs",
+    client: "Various Brands",
+    category: "Graphic Design · Email Marketing",
+    tag: "Email",
+    year: "—",
+    description:
+      "Campaign and lifecycle email design — layouts built to hold up across inboxes and keep a brand's voice consistent from subject line to click.",
+    tools: ["Photoshop", "Figma"],
+    thumbnail: null, // add "/projects/email-design/<file>" when ready
+    images: [], // drop exports into public/projects/email-design/ and list them here
+    placeholder: true,
+  },
+  {
+    slug: "roam-boulder",
+    title: "Roam Boulder",
+    client: "Roam Boulder",
+    category: "Graphic Design · Brand",
+    tag: "Senior Graphic Designer",
+    year: "—",
+    description:
+      "Senior Graphic Designer at Roam Boulder. Add the story of the role, the work you shipped and the results here.",
+    tools: ["Photoshop", "Illustrator"],
+    thumbnail: null, // add "/projects/roam-boulder/<file>" when ready
+    images: [], // drop exports into public/projects/roam-boulder/ and list them here
+    placeholder: true,
   },
   {
     slug: "time-kills",

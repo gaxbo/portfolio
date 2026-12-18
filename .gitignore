@@ -42,3 +42,11 @@ next-env.d.ts
 
 # large files (over GitHub's 100MB limit)
 public/projects/annie-dirusso/youtube-version.gif
+
+.vercel
+.env*
+
+# full-size playground originals (site serves the compressed .webp/.mp4 versions)
+public/projects/plyground/*.png
+public/projects/plyground/*.jpg
+public/projects/plyground/*.gif

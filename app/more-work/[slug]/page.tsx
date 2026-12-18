@@ -2,6 +2,7 @@ import { getMoreProject, moreProjects } from "@/lib/more-projects";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ImageLightbox from "@/components/ImageLightbox";
+import { StatsRow, ServicesList, CreatorsGrid, WorkSamples, CaseStudyBlock } from "@/components/ProjectSections";
 
 export function generateStaticParams() {
   return moreProjects.map((p) => ({ slug: p.slug }));
@@ -79,6 +80,10 @@ export default async function MoreWorkProjectPage({ params }: { params: Promise<
         </div>
       </div>
 
+      {project.stats && project.stats.length > 0 && <StatsRow stats={project.stats} />}
+      {project.services && project.services.length > 0 && <ServicesList services={project.services} />}
+      {project.creatorImages && project.creatorImages.length > 0 && <CreatorsGrid images={project.creatorImages} />}
+
       {/* ── Image grid ── */}
       {hasImages && (
         <div className="px-8 md:px-16 lg:px-24 mt-12">
@@ -86,6 +91,9 @@ export default async function MoreWorkProjectPage({ params }: { params: Promise<
           <ImageLightbox images={project.images!} alt={project.title} whiteBg />
         </div>
       )}
+
+      {project.workSampleVideos && project.workSampleVideos.length > 0 && <WorkSamples videos={project.workSampleVideos} />}
+      {project.caseStudies?.map((cs, ci) => <CaseStudyBlock key={ci} study={cs} />)}
 
     </main>
   );

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -112,14 +112,14 @@ export default function Skills() {
           {/* Heading */}
           <div>
             <h2 className="leading-tight mb-0" style={{ fontSize: "clamp(32px, 4vw, 52px)" }}>
-              <span className="text-white/35 font-light block" style={{ fontFamily: "Helvetica Neue, Helvetica, sans-serif" }}>Services that</span>
+              <span className="text-white/50 font-light block" style={{ fontFamily: "Helvetica Neue, Helvetica, sans-serif" }}>Services that</span>
               <span className="text-white block tracking-tight" style={{ fontFamily: "var(--font-agpx)" }}>SHAPE YOUR STORY.</span>
             </h2>
           </div>
 
           {/* Toolbox */}
           <div>
-            <p className="text-white/25 text-xs tracking-[0.22em] uppercase mb-4">
+            <p className="text-white/40 text-xs tracking-[0.22em] uppercase mb-4">
               My creative toolbox
             </p>
             <div className="flex flex-wrap gap-2">
@@ -156,12 +156,12 @@ export default function Skills() {
               transition={{
                 duration: 0.5,
                 delay: 0.1 + i * 0.07,
-                ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
+                ease: [0.23, 1, 0.32, 1] as [number, number, number, number],
               }}
               className="flex items-center gap-5 py-5"
             >
               {/* Circular icon */}
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-white/40">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-white/55">
                 {svc.icon}
               </div>
 

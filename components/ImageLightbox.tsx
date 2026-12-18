@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useCallback } from "react";
 
@@ -43,7 +43,7 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
             <img
               src={src}
               alt={`${alt} ${i + 1}`}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
             />
             {/* Hover hint */}
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
@@ -82,7 +82,7 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
 
             {/* Counter */}
             <div
-              className="absolute top-6 left-1/2 -translate-x-1/2 text-white/35 text-xs tracking-[0.2em]"
+              className="absolute top-6 left-1/2 -translate-x-1/2 text-white/50 text-xs tracking-[0.2em]"
               style={{ fontFamily: "var(--font-dm)" }}
             >
               {index + 1} / {images.length}
@@ -91,7 +91,7 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
             {/* Close */}
             <button
               onClick={close}
-              className="absolute top-6 right-6 text-white/40 hover:text-white transition-colors duration-200"
+              className="absolute top-6 right-6 text-white/55 hover:text-white transition-colors duration-200"
               aria-label="Close"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -103,7 +103,7 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
             {images.length > 1 && (
               <button
                 onClick={prev}
-                className="absolute left-4 md:left-6 text-white/40 hover:text-white transition-colors duration-200 p-2"
+                className="absolute left-4 md:left-6 text-white/55 hover:text-white transition-colors duration-200 p-2"
                 aria-label="Previous"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -116,7 +116,7 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
             {images.length > 1 && (
               <button
                 onClick={next}
-                className="absolute right-4 md:right-6 text-white/40 hover:text-white transition-colors duration-200 p-2"
+                className="absolute right-4 md:right-6 text-white/55 hover:text-white transition-colors duration-200 p-2"
                 aria-label="Next"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

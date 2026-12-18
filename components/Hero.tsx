@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 
@@ -102,7 +102,7 @@ const fadeUp = {
     y: 0,
     transition: {
       duration: 0.7,
-      ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
+      ease: [0.23, 1, 0.32, 1] as [number, number, number, number],
     },
   },
 };
@@ -130,7 +130,7 @@ export default function Hero() {
       >
         <motion.p
           variants={fadeUp}
-          className="text-white/35 text-base md:text-lg mb-4 tracking-wide font-light"
+          className="text-white/50 text-base md:text-lg mb-4 tracking-wide font-light"
         >
           hey there! i&apos;m
         </motion.p>
@@ -148,21 +148,14 @@ export default function Hero() {
           PAGE
         </motion.h1>
 
-        <motion.p
-          variants={fadeUp}
-          className="text-white/35 text-xs md:text-sm tracking-[0.2em] uppercase font-light mt-8"
-        >
-          creative director · designer · motion · video · strategy
-        </motion.p>
-
-        <motion.div variants={fadeUp} className="mt-8">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 border border-white/15 text-white/55 hover:text-white hover:border-white/45 text-sm px-6 py-3 rounded-full transition-all duration-300 tracking-wider font-light"
+        <motion.div variants={fadeUp} className="mt-10">
+          <button
+            onClick={() => window.dispatchEvent(new Event("open-contact"))}
+            className="inline-flex items-center gap-2 border border-white/15 text-white/55 hover:text-white hover:border-white/45 text-sm px-6 py-3 rounded-full transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.97] tracking-wider font-light"
           >
             let&apos;s work together
             <span className="text-base leading-none">→</span>
-          </a>
+          </button>
         </motion.div>
       </motion.div>
 
@@ -184,7 +177,7 @@ export default function Hero() {
         className="absolute bottom-8 left-8 md:left-16 lg:left-24 flex items-center gap-3"
       >
         <div className="w-px h-12 bg-gradient-to-b from-white/15 to-transparent" />
-        <span className="text-white/20 text-xs tracking-[0.2em] uppercase font-light">
+        <span className="text-white/32 text-xs tracking-[0.2em] uppercase font-light">
           scroll
         </span>
       </motion.div>

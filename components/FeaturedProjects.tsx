@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import Link from "next/link";
@@ -23,7 +23,7 @@ function ProjectCard({
       transition={{
         duration: 0.7,
         delay,
-        ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
+        ease: [0.23, 1, 0.32, 1] as [number, number, number, number],
       }}
     >
       <Link
@@ -37,11 +37,11 @@ function ProjectCard({
           <img
             src={project.thumbnail}
             alt={project.title}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <div
-            className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             style={{ background: "#141414" }}
           >
             <div className="absolute inset-0 flex items-center justify-center">
@@ -68,7 +68,7 @@ function ProjectCard({
         {/* Labels */}
         <div className="absolute inset-0 flex flex-col justify-end p-6">
           <span
-            className="text-white/35 group-hover:text-white/50 text-xs tracking-widest uppercase mb-2 transition-colors duration-300"
+            className="text-white/50 group-hover:text-white/50 text-xs tracking-widest uppercase mb-2 transition-colors duration-300"
             style={{ fontFamily: "var(--font-dm)" }}
           >
             {project.tag}
@@ -81,14 +81,14 @@ function ProjectCard({
               {project.title.toUpperCase()}
             </h3>
             <span
-              className="text-white/0 group-hover:text-white/80 text-sm flex items-center gap-2 group-hover:gap-3 transition-all duration-300 flex-shrink-0 pb-0.5"
+              className="text-white/0 group-hover:text-white/80 text-sm flex items-center gap-2 group-hover:gap-3 transition-[color,gap] duration-200 ease-out flex-shrink-0 pb-0.5"
               style={{ fontFamily: "var(--font-dm)" }}
             >
               view <span>→</span>
             </span>
           </div>
           <p
-            className="text-white/30 text-sm mt-1 font-light"
+            className="text-white/45 text-sm mt-1 font-light"
             style={{ fontFamily: "var(--font-dm)" }}
           >
             {project.client}
@@ -114,7 +114,7 @@ export default function FeaturedProjects() {
       >
         <div>
           <p
-            className="text-white/25 text-xs tracking-[0.25em] uppercase mb-2"
+            className="text-white/40 text-xs tracking-[0.25em] uppercase mb-2"
             style={{ fontFamily: "var(--font-dm)" }}
           >
             portfolio
@@ -125,10 +125,10 @@ export default function FeaturedProjects() {
           >
             SELECTED WORK
           </h2>
-          {/* More work link — left, below heading */}
+          {/* More work button — left, below heading */}
           <Link
             href="/more-work"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors duration-200 tracking-wide"
+            className="inline-flex items-center gap-2 border border-white/25 hover:border-white/70 hover:bg-white text-white/70 hover:text-black text-sm px-5 py-2 rounded-full transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.97] tracking-wide"
             style={{ fontFamily: "var(--font-dm)" }}
           >
             more work <span>→</span>

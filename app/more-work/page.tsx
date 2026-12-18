@@ -13,7 +13,7 @@ function ProjectCard({ project }: { project: (typeof moreProjects)[0] }) {
           <img
             src={project.thumbnail}
             alt={project.title}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             style={{ background: "#fff" }}
           />
         ) : (
@@ -39,7 +39,7 @@ function ProjectCard({ project }: { project: (typeof moreProjects)[0] }) {
           </h3>
         </div>
         <span
-          className="text-white/0 group-hover:text-white/50 text-sm flex items-center gap-1 group-hover:gap-2 transition-all duration-300 flex-shrink-0 pt-5"
+          className="text-white/0 group-hover:text-white/50 text-sm flex items-center gap-1 group-hover:gap-2 transition-[color,gap] duration-200 ease-out flex-shrink-0 pt-5"
           style={{ fontFamily: "var(--font-dm)" }}
         >
           view <span>→</span>
