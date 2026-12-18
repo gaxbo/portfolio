@@ -2,7 +2,18 @@
 
 import { useState, useEffect, useCallback } from "react";
 
-export default function ImageLightbox({ images, alt, whiteBg = false }: { images: string[]; alt: string; whiteBg?: boolean }) {
+export default function ImageLightbox({
+  images,
+  alt,
+  whiteBg = false,
+  masonry = false,
+}: {
+  images: string[];
+  alt: string;
+  whiteBg?: boolean;
+  /** Keep each image's natural ratio instead of cropping to squares. "tall" packs 3 columns (long emails). */
+  masonry?: boolean | "tall";
+}) {
   const [open, setOpen]   = useState(false);
   const [index, setIndex] = useState(0);
 
@@ -30,12 +41,20 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
   return (
     <>
       {/* ── Grid ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className={
+          masonry === "tall"
+            ? "columns-2 md:columns-3 lg:columns-4 gap-3"
+            : masonry
+              ? "columns-2 lg:columns-3 gap-3"
+              : "grid grid-cols-2 lg:grid-cols-3 gap-3"
+        }>
         {images.map((src, i) => (
           <button
             key={i}
             onClick={() => { setIndex(i); setOpen(true); }}
-            className="group relative aspect-square overflow-hidden rounded-2xl border border-white/5 focus:outline-none"
+            className={`group relative overflow-hidden rounded-2xl border border-white/5 focus:outline-none ${
+              masonry ? "block w-full mb-3 break-inside-avoid" : "aspect-square"
+            }`}
             style={{ background: whiteBg ? "#fff" : "#111" }}
             aria-label={`View ${alt} image ${i + 1}`}
           >
@@ -43,7 +62,11 @@ export default function ImageLightbox({ images, alt, whiteBg = false }: { images
             <img
               src={src}
               alt={`${alt} ${i + 1}`}
-              className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+              loading="lazy"
+              decoding="async"
+              className={`w-full transition-transform duration-300 ease-out group-hover:scale-[1.04] ${
+                masonry ? "h-auto block" : "h-full object-cover"
+              }`}
             />
             {/* Hover hint */}
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">

@@ -5,3 +5,8 @@ public/projects/plyground/FINAL PROJECT(1).gif
 public/projects/plyground/*.png
 public/projects/plyground/*.jpg
 public/projects/plyground/*.gif
+# full-size Roam Boulder originals
+public/projects/roam-boulder/*.png
+public/projects/roam-boulder/*.jpg
+# full-size email originals
+public/projects/email/*.png

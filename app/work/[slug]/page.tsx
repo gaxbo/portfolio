@@ -163,7 +163,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           ) : (
-            <ImageLightbox images={section.images} alt={`${project.title} — ${section.label}`} whiteBg={section.whiteBg} />
+            <ImageLightbox
+              images={section.images}
+              alt={`${project.title} — ${section.label}`}
+              whiteBg={section.whiteBg}
+              masonry={section.layout === "tall" ? "tall" : section.layout === "masonry"}
+            />
           )}
         </div>
       ))}

@@ -31,7 +31,7 @@ export const moreProjects: MoreProject[] = [
     description:
       "End-to-end creative and strategic management across YouTube channels. From editing and color grading to thumbnail design, upload scheduling, and analytics-informed content strategy — everything needed to grow an audience and keep it engaged.",
     tools: ["Premiere Pro", "After Effects", "Photoshop", "Notion"],
-    thumbnail: "/projects/youtube-editor.jpg",
+    thumbnail: "/projects/thumbs/youtube.webp",
     stats: [
       { value: "1",     label: "Channel Managed" },
       { value: "1+ M",  label: "Views Generated" },

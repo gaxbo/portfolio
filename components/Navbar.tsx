@@ -31,7 +31,7 @@ export default function Navbar() {
   return (
     <div className="fixed top-5 inset-x-0 z-[9999] flex justify-center px-4">
       <nav
-        className="border border-white/10 bg-[#0a0a0a]/90 backdrop-blur-md shadow-[0_4px_48px_rgba(0,0,0,0.7)] w-full max-w-fit overflow-hidden rounded-2xl md:rounded-full"
+        className="border border-white/10 bg-[#0a0a0a]/95 shadow-[0_4px_32px_rgba(0,0,0,0.6)] w-full max-w-fit overflow-hidden rounded-2xl md:rounded-full"
       >
         {/* ── Top row ── */}
         <div className="flex items-center gap-1 px-3 py-3">

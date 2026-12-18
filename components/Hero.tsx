@@ -11,11 +11,11 @@ const thumbs = [
   { id: 1, w: 340, h: 230,
     initX:  -14, initY:  22, initR: -13,
     finalX: -175, finalY: -105, finalR:  -7,
-    z: 1, bg: "#1e1e1e", src: "/projects/image 3.png" },
+    z: 1, bg: "#1e1e1e", src: "/projects/thumbs/time-kills.webp" },
   { id: 2, w: 334, h: 226,
     initX:   26, initY: -16, initR:   9,
     finalX:  160, finalY: -95, finalR:   5,
-    z: 2, bg: "#191919", src: "/projects/ad-design/artboard-1.jpg" },
+    z: 2, bg: "#191919", src: "/projects/thumbs/ad-social.webp" },
   { id: 3, w: 338, h: 228,
     initX:  -10, initY:   6, initR:  -5,
     finalX: -155, finalY: 115, finalR:  -4,
@@ -23,7 +23,7 @@ const thumbs = [
   { id: 4, w: 336, h: 226,
     initX:   10, initY:  -8, initR:   2,
     finalX:  150, finalY: 108, finalR:   6,
-    z: 4, bg: "#141414", src: "/projects/hero-photo.JPEG" },
+    z: 4, bg: "#141414", src: "/projects/thumbs/hero-photo.webp" },
 ];
 
 /* ── Single card ──────────────────────────────────────────────── */
@@ -48,7 +48,8 @@ function Thumb({
         height: data.h,
         background: data.bg,
         zIndex: data.z,
-        boxShadow: "0 8px 40px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04) inset",
+        boxShadow: "0 6px 24px rgba(0,0,0,0.5)",
+        willChange: "transform",
       }}
     >
       {/* Photo / project thumbnail */}
@@ -57,18 +58,12 @@ function Thumb({
         <img
           src={data.src}
           alt=""
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover"
         />
       )}
       {/* Depth overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
-      {/* Subtle noise texture overlay */}
-      <div className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-          backgroundSize: "150px 150px",
-        }}
-      />
     </motion.div>
   );
 }

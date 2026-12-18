@@ -50,3 +50,10 @@ public/projects/annie-dirusso/youtube-version.gif
 public/projects/plyground/*.png
 public/projects/plyground/*.jpg
 public/projects/plyground/*.gif
+
+# full-size Roam Boulder originals (site serves public/projects/roam-boulder/web/*.webp)
+public/projects/roam-boulder/*.png
+public/projects/roam-boulder/*.jpg
+
+# full-size email originals (site serves public/projects/email/web/*.webp)
+public/projects/email/*.png

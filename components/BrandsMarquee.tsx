@@ -5,14 +5,14 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 
 const clients = [
-  { name: "Annie DrÃ­sso",      img: "/clients/annie-drisso.webp"     },
-  { name: "Triple Zero",       img: "/clients/triple-zero.png"       },
+  { name: "Annie DiRusso",      img: "/clients/annie-drisso.webp"     },
+  { name: "Triple Zero",       img: "/clients/triple-zero.webp"       },
   { name: "Isolated Vision",   img: "/clients/isolated-vision.webp", whiteBg: true },
-  { name: "House of Feelings", img: "/clients/house-of-feelings.jpg" },
-  { name: "Creator",           img: "/clients/creator-1.jpg"         },
-  { name: "Creator",           img: "/clients/creator-2.jpg"         },
-  { name: "Creator",           img: "/clients/creator-3.jpg"         },
-  { name: "Creator",           img: "/clients/creator-4.jpg"         },
+  { name: "House of Feelings", img: "/clients/house-of-feelings.webp" },
+  { name: "Creator",           img: "/clients/creator-1.webp"         },
+  { name: "Creator",           img: "/clients/creator-2.webp"         },
+  { name: "Creator",           img: "/clients/creator-3.webp"         },
+  { name: "Creator",           img: "/clients/creator-4.webp"         },
 ];
 
 const SIZE = 160;
@@ -32,6 +32,9 @@ function ClientCard({ name, img, whiteBg }: { name: string; img: string; whiteBg
             <img
               src={img}
               alt={name}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
               style={{ width: "100%", height: "100%", objectFit: whiteBg ? "contain" : "cover", display: "block", padding: whiteBg ? "16px" : "0" }}
               onError={() => setFailed(true)}
             />
